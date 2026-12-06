@@ -1,0 +1,10 @@
+schema_version: 1
+max_critical: 0
+max_high: 2
+fail_on_runtime_confirmed: true
+fail_on_dna_drift: true
+required_compliance_frameworks:
+  - owasp_top10
+  - owasp_asvs
+  - uu_pdp
+  - bssn_spbe

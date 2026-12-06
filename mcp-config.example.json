@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "secdna": {
+      "command": "/Users/NAMA_USER/bin/secdna-mcp",
+      "args": [],
+      "env": {
+        "SECDNA_WORKSPACE_ROOT": "${workspaceFolder}",
+        "SECDNA_DB_PATH": "${HOME}/Library/Application Support/app.secdna.desktop/secdna_audit.db",
+        "RUST_LOG": "info,secdna_mcp=debug"
+      }
+    }
+  }
+}
