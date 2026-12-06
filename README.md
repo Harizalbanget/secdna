@@ -49,6 +49,7 @@ Unduh aset rilis terbaru melalui halaman [**GitHub Releases**](https://github.co
 - `SHA256SUMS.txt` — Checksum SHA-256 resmi untuk verifikasi integritas file
 
 ### Panduan Teknis Lengkap
+- **[Panduan Penggunaan Aplikasi Desktop (White-Box, Black-Box & Grey-Box)](docs/PANDUAN_PENGGUNAAN.md)** — Langkah-langkah lengkap memakai SECDNA.app dari pendaftaran Allowlist hingga ekspor laporan.
 - **[Panduan Instalasi macOS & Melewati Gatekeeper](docs/INSTALL_MACOS.md)** — Langkah pemasangan `.dmg`, verifikasi SHA-256, dan solusi peringatan aplikasi non-resmi macOS.
 - **[Panduan Integrasi MCP dengan Gemini Antigravity](docs/MCP_ANTIGRAVITY.md)** — Cara menghubungkan `secdna-mcp` ke ruang pengujian nyata yang aman.
 - **[Panduan CLI & Policy-as-Code CI/CD](docs/CLI_CICD.md)** — Penggunaan `secdna-cli`, exit code, dan integrasi GitHub Actions / GitLab CI.
