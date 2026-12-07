@@ -3,6 +3,7 @@ max_critical: 0
 max_high: 2
 fail_on_runtime_confirmed: true
 fail_on_dna_drift: true
+fail_on_idor: true
 required_compliance_frameworks:
   - owasp_top10
   - owasp_asvs

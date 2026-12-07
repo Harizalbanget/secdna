@@ -24,6 +24,27 @@ secdna-cli audit-url \
   --policy ./secdna.policy.example.yaml
 ```
 
+### Uji Multi-Identitas IDOR / BOLA Aman (`GET`/`HEAD` Read-Only)
+```bash
+secdna-cli audit-url \
+  --url http://localhost:3000 \
+  --authz-matrix ./authz-matrix.json \
+  --policy ./secdna.policy.example.yaml
+```
+
+### Update Security Intel DB Lokal (OSV.dev + CISA KEV + EOL)
+```bash
+secdna-cli update-db
+# Paksa unduh ulang & verifikasi SHA-256:
+secdna-cli update-db --force
+```
+
+### Mode Offline Total (CI / Air-Gapped)
+```bash
+secdna-cli scan --path ./proyek-web --offline --format sarif --out ./secdna.sarif
+secdna-cli audit-url --url http://localhost:3000 --offline --policy ./secdna.policy.example.yaml
+```
+
 ### Ekspor Ulang Laporan dari Riwayat Scan
 ```bash
 secdna-cli export \
@@ -57,6 +78,7 @@ max_critical: 0
 max_high: 2
 fail_on_runtime_confirmed: true
 fail_on_dna_drift: true
+fail_on_idor: true
 required_compliance_frameworks:
   - owasp_top10
   - owasp_asvs
@@ -84,10 +106,14 @@ jobs:
           curl -L -o secdna-cli "https://github.com/Harizalbanget/secdna/releases/latest/download/secdna-cli"
           chmod +x secdna-cli
 
+      - name: Update Local Security Intel DB (OSV + CISA KEV + EOL)
+        run: ./secdna-cli update-db
+
       - name: Run White-Box Policy Gate
         run: |
           ./secdna-cli scan \
             --path . \
+            --offline \
             --policy ./secdna.policy.yaml \
             --format sarif \
             --out secdna.sarif

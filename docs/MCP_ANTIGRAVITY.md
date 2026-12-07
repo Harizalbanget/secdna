@@ -46,6 +46,8 @@ Anda dapat menyalin konfigurasi otomatis dari tab **Developer** di dalam aplikas
 | `secdna_scan_workspace` | Menjalankan White-Box SAST (`tree-sitter`), pemindaian rahasia (*redacted*), audit Supabase RLS / Firestore / SQL, dan *Slopsquatting Shield* pada workspace aktif. |
 | `secdna_inspect_runtime` | Membuka browser headless terisolasi (Native CDP / Playwright) untuk memeriksa F12 (kebocoran PII di Network, token `localStorage`, cookie flags, Console error, CSP, XSS canary). Jika `workspace_path` disertakan, otomatis menjalankan korelasi **Cross-Layer `Code-to-F12` Proof**. |
 | `secdna_run_qa_flow` | Menguji form, validasi, token CSRF, integritas file *download*, serta tautan rusak (404/5xx) pada target lokal/berizin. |
+| `secdna_test_authz_matrix` | Menjalankan pengujian **Safe IDOR / BOLA & BFLA Multi-Identity Replay** khusus *read-only* (`GET`/`HEAD`) di bawah *rate-limiter* + audit pasif JWT/OpenAPI/GraphQL/BOPLA. |
+| `secdna_intel_status` | Memeriksa status database intel keamanan lokal (*OSV.dev + CISA KEV + endoflife.date*) secara offline penuh. |
 | `secdna_get_findings` | Mengambil daftar temuan ringkas lengkap dengan nomor baris, referensi **OWASP 2025 / UU PDP / BSSN**, dan saran perbaikan kode. |
 
 ---
