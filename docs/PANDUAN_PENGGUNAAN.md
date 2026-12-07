@@ -2,7 +2,7 @@
 
 Panduan lengkap langkah demi langkah penggunaan **SECDNA** (`SECDNA.app`) untuk menguji keamanan aplikasi web menggunakan metode **White-Box**, **Black-Box**, dan **Grey-Box**, termasuk pemeriksaan QA fungsional, pembacaan *Security DNA Drift*, dan ekspor laporan.
 
-> **Bahasa Antarmuka:** Anda dapat mengganti bahasa aplikasi kapan saja antara **Bahasa Indonesia (`ID`)** dan **English (`EN`)** melalui tombol pengalih bahasa di sidebar aplikasi.
+> **Bahasa & Tampilan Antarmuka:** Anda dapat mengganti bahasa aplikasi antara **Bahasa Indonesia (`ID`)** dan **English (`EN`)**, serta memilih tema **Otomatis / Gelap / Terang** (*Smart WCAG Contrast* untuk teks & tombol) langsung dari sidebar.
 
 ---
 
@@ -47,6 +47,7 @@ Lakukan pengujian kode sumber terlebih dahulu sebelum menyentuh server live.
 5. Centang kotak konfirmasi kepemilikan/izin tertulis.
 6. Klik **Jalankan Audit Terotorisasi**.
 7. Pantau progres pada panel **Telemetri Audit Langsung** hingga status menjadi **Selesai** dan muncul **Hash Security DNA**.
+   - *Catatan Folder Cloud (OneDrive / iCloud Drive):* Jika ada file berstatus *online-only* (*dataless*), SECDNA otomatis melewatinya agar scan tidak macet dan melaporkannya pada temuan `SECDNA-CLOUD-001`. Aktifkan **Always Keep on This Device** di Finder jika ingin mencakup 100% file.
 
 ---
 
@@ -95,7 +96,8 @@ Mode paling menyeluruh: menguji halaman di balik login dan membuktikan temuan ko
 ## Langkah 5 — Meninjau Temuan, Kepatuhan & Security DNA
 
 1. **Tab Temuan (`Findings`):**
-   - Saring temuan berdasarkan keparahan (`Critical`, `High`, `Medium`, `Low`), kategori, atau status verifikasi (**`Terkonfirmasi Runtime`** vs **`Terdeteksi Statis`**).
+   - Gunakan dropdown **Semua Scan Audit** (`All Audit Scans`) untuk menyaring temuan berdasarkan nama scan audit tertentu—baik yang dijalankan manual dari **Desktop**, maupun lewat **MCP (`secdna-mcp`)** atau **CLI (`secdna-cli`)**, lengkap dengan tombol **Muat Ulang**.
+   - Saring juga berdasarkan keparahan (`Critical`, `High`, `Medium`, `Low`), kategori, standar kepatuhan, atau status verifikasi (**`Terkonfirmasi Runtime`** vs **`Terdeteksi Statis`**).
    - Klik salah satu temuan untuk membuka panel **Panduan Perbaikan Terarah** yang menampilkan lokasi file/URL, **Bukti Ter-redact**, **Digest Anti-Manipulasi (SHA-256)**, **Referensi Standar Kepatuhan**, serta **Contoh Kode Aman** beserta tombol **Salin Perbaikan**.
    - Anda dapat mengubah **Status Temuan & Baseline** (misalnya `false_positive` atau `acknowledged` dengan alasan tertulis).
 2. **Tab Kepatuhan & DNA (`Compliance & DNA`):**

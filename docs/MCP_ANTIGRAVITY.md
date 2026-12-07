@@ -35,7 +35,7 @@ Anda dapat menyalin konfigurasi otomatis dari tab **Developer** di dalam aplikas
 }
 ```
 
-> **Catatan:** Ganti `NAMA_USER` dan path `SECDNA_WORKSPACE_ROOT` sesuai direktori proyek web yang sedang Anda kerjakan. Setelah disimpan, muat ulang (*reload*) koneksi MCP di Antigravity.
+> **Catatan:** Ganti `NAMA_USER` dan path `SECDNA_WORKSPACE_ROOT` sesuai direktori proyek web yang sedang Anda kerjakan. Anda juga dapat menyertakan `"SECDNA_DB_PATH": "/Users/NAMA_USER/Library/Application Support/app.secdna.desktop/secdna_audit.db"` (seperti di template tab **Developer**) agar hasil scan MCP otomatis tersimpan dan dapat disaring langsung di tab **Temuan** aplikasi Desktop SECDNA. Setelah disimpan, muat ulang (*reload*) koneksi MCP di Antigravity.
 
 ---
 

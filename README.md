@@ -31,11 +31,11 @@
 
 1. **Tiga Mode Audit:** **White-Box** (audit repositori lokal), **Grey-Box** (kode + kredensial *staging* sementara di memori), dan **Black-Box Passive/Runtime**.
 2. **Source Code SAST & Anti-Pattern Vibecoding:** Analisis AST (`tree-sitter`) untuk mendeteksi variabel rahasia di klien (`NEXT_PUBLIC_*`, `VITE_*`), *hardcoded secrets* (dengan *redaction* wajib), *debug mode*, CORS permisif, dan celah otorisasi API.
-3. **Database & BaaS Auditor:** Audit migrasi SQL Supabase (Row Level Security / RLS), aturan `firestore.rules`, serta potensi SQL *injection* pada raw query & ORM.
+3. **Database & BaaS Auditor:** Audit migrasi SQL Supabase (Row Level Security / RLS), aturan `firestore.rules`, serta potensi SQL *injection* pada raw query & ORM (dengan filter akurat untuk parameter binding `?`).
 4. **AI Supply-Chain & Slopsquatting Shield:** Deteksi paket *typosquatting/slopsquatting* (Damerau-Levenshtein), versi tidak terkunci (`*`/`latest`), dan skrip `preinstall`/`postinstall` mencurigakan (**OWASP A03:2025**).
-5. **Inspeksi F12 / Browser DevTools Otomatis (Hybrid Engine):** Menggunakan **Native Rust CDP** (Google Chrome/Brave/Edge) dengan dukungan opsional **Playwright Sidecar** untuk memeriksa kebocoran PII/NIK di tab Network, token JWT di `localStorage`, flag cookie, error Console, CSP, dan *output encoding* XSS.
+5. **Inspeksi F12 / Browser DevTools Otomatis (Hybrid Engine):** Menggunakan **Native Rust CDP** (Google Chrome/Brave/Edge) dengan dukungan opsional **Playwright Sidecar** untuk memeriksa kebocoran PII/NIK di tab Network, token `localStorage`, flag cookie, error Console, CSP, dan *output encoding* XSS.
 6. **Automated Functional QA:** Pengujian otomatis validasi form, keberadaan token CSRF, integritas tombol/tautan *download* (HTTP 200, `Content-Disposition`, MIME, ukuran file), dan deteksi *broken links* (404/5xx).
-7. **Dwibahasa & Laporan Audit Lengkap:** Antarmuka dan laporan mendukung **Bahasa Indonesia (`id-ID`)** dan **English US (`en-US`)** dengan ekspor **HTML (Print-to-PDF)**, **Markdown**, **JSON**, **SARIF 2.1.0**, dan **Tamper-Evident Evidence Bundle (SHA-256)**.
+7. **Workspace Terpadu (Desktop + MCP + CLI) & Smart Theme:** Filter temuan berdasarkan nama scan audit dari Desktop, `secdna-mcp`, maupun `secdna-cli`; aman pada folder OneDrive/iCloud (*cloud-only placeholder* otomatis dilewati); dwibahasa (**`id-ID` & `en-US`**); mode **Otomatis / Gelap / Terang** dengan *Smart WCAG Contrast*; serta ekspor **HTML (Print-to-PDF)**, **Markdown**, **JSON**, **SARIF 2.1.0**, dan **Tamper-Evident Evidence Bundle (SHA-256)**.
 
 ---
 
