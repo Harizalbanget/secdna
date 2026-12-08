@@ -19,7 +19,10 @@ import urllib.request
 SCHEMA_VERSION = 1
 USER_AGENT = "SECDNA-Standards-Builder/1.0"
 WSTG_LATEST_RELEASE_API = "https://api.github.com/repos/OWASP/wstg/releases/latest"
-WSTG_CHECKLIST_RAW_TMPL = "https://raw.githubusercontent.com/OWASP/wstg/{ref}/checklists/checklist.json"
+WSTG_CHECKLIST_RAW_CANDIDATES = [
+    "https://raw.githubusercontent.com/OWASP/wstg/{ref}/checklists/checklist.json",
+    "https://raw.githubusercontent.com/OWASP/wstg/{ref}/checklist/checklist.json",
+]
 
 # Deterministic mapping from official WSTG ID prefixes to SECDNA metadata & tag aliases
 PREFIX_METADATA = {
@@ -146,6 +149,17 @@ def http_get_json(url: str) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
+def fetch_wstg_checklist(ref: str) -> dict:
+    last_err: Exception | None = None
+    for tmpl in WSTG_CHECKLIST_RAW_CANDIDATES:
+        url = tmpl.format(ref=ref)
+        try:
+            return http_get_json(url)
+        except Exception as exc:
+            last_err = exc
+    raise RuntimeError(f"Failed fetching WSTG checklist for ref '{ref}': {last_err}")
+
+
 def infer_meta(wstg_id: str) -> dict:
     parts = wstg_id.split("-")
     prefix = "-".join(parts[:2]) if len(parts) >= 2 else wstg_id
@@ -229,12 +243,12 @@ def build_bundle(sample_only: bool, release_base_url: str) -> tuple[dict, dict]:
         rel = http_get_json(WSTG_LATEST_RELEASE_API)
         tag_name = str(rel.get("tag_name", "v4.2")).strip()
         stable_ver = tag_name.lstrip("v")
-        stable_checklist = http_get_json(WSTG_CHECKLIST_RAW_TMPL.format(ref=tag_name))
+        stable_checklist = fetch_wstg_checklist(tag_name)
         controls = parse_official_checklist(stable_checklist, stable_ver, "stable")
 
         preview_ver = None
         try:
-            master_checklist = http_get_json(WSTG_CHECKLIST_RAW_TMPL.format(ref="master"))
+            master_checklist = fetch_wstg_checklist("master")
             stable_ids = {c["id"] for c in controls}
             master_controls = parse_official_checklist(master_checklist, "5.0-dev", "preview")
             new_preview = [c for c in master_controls if c["id"] not in stable_ids]
