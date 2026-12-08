@@ -21,7 +21,7 @@
 | **Tri-Surface Single Rust Engine** | Satu engine lokal menggerakkan **Aplikasi Desktop macOS**, **MCP Server (`secdna-mcp`)** untuk Gemini Antigravity, dan **Headless CLI (`secdna-cli`)** untuk CI/CD. |
 | **Cross-Layer `Code-to-F12` Proof** | Mengorelasikan temuan statis di kode sumber dengan bukti nyata di browser Chromium CDP (`RuntimeConfirmed`) untuk menekan *false positive*. |
 | **Security DNA & Drift Guard** | Merekam sidik jari postur keamanan (header, CSP, RLS, aturan DB, middleware) dan memberi peringatan otomatis jika revisi kode/AI melemahkan proteksi sebelumnya. |
-| **Dual Compliance (Global + Indonesia)** | Pemetaan otomatis ke **OWASP Top 10:2025**, **OWASP ASVS 5.0**, **CWE Top 25**, **ISO/IEC 27001**, **SNI ISO/IEC 27001**, **UU PDP No. 27/2022**, dan **BSSN/SPBE**. |
+| **Dual Compliance & Open Pentest Methodology** | Pemetaan otomatis ke **OWASP Top 10:2025**, **OWASP WSTG v4.2/v5.0**, **OWASP API Security Top 10**, **OWASP ASVS 5.0**, **CWE Top 25**, **PTES**, **NIST SP 800-115**, **ISO/IEC 27001**, **SNI ISO/IEC 27001**, **UU PDP No. 27/2022**, dan **BSSN/SPBE**. |
 | **Safe & Anti-Block by Design** | Wajib konfirmasi *Allowlist*, *rate-limiter* adaptif, *automatic backoff* pada HTTP 429/503, serta verifikasi XSS berbasis *benign canary* (tanpa *exploit payload* destruktif). |
 | **100% Local-First** | Source code, file `.env`, dan sesi autentikasi Grey-Box tidak pernah diunggah ke server cloud pihak ketiga. |
 
@@ -36,7 +36,7 @@
 5. **Inspeksi F12 / Browser DevTools Otomatis (Hybrid Engine):** Menggunakan **Native Rust CDP** (Google Chrome/Brave/Edge) dengan dukungan opsional **Playwright Sidecar** untuk memeriksa kebocoran PII/NIK di tab Network, token `localStorage`, flag cookie, error Console, CSP, dan *output encoding* XSS.
 6. **Automated Functional QA:** Pengujian otomatis validasi form, keberadaan token CSRF, integritas tombol/tautan *download* (HTTP 200, `Content-Disposition`, MIME, ukuran file), dan deteksi *broken links* (404/5xx).
 7. **Safe IDOR / BOLA & Modern 2025/2026 Web/API Suite:** Pengujian **Multi-Identity Differential Replay** khusus `GET`/`HEAD` (non-destruktif) untuk mendeteksi Horizontal IDOR/BOLA, Vertical BFLA, BOPLA, JWT `alg: none`, GraphQL/OpenAPI/Debug surface, SSRF hygiene, OWASP A10:2025 *fail-open*, serta risiko OWASP LLM 2025—terhubung ke *Cross-Layer Proof* dan *Authorization DNA Drift*.
-8. **Workspace Terpadu (Desktop + MCP + CLI) & Smart Theme:** Filter temuan berdasarkan nama scan audit dari Desktop, `secdna-mcp`, maupun `secdna-cli`; aman pada folder OneDrive/iCloud (*cloud-only placeholder* otomatis dilewati); dwibahasa (**`id-ID` & `en-US`**); mode **Otomatis / Gelap / Terang** dengan *Smart WCAG Contrast*; serta ekspor **HTML (Print-to-PDF)**, **Markdown**, **JSON**, **SARIF 2.1.0**, dan **Tamper-Evident Evidence Bundle (SHA-256)**.
+8. **Workspace Terpadu (Desktop + MCP + CLI), Live Standards Sync & Auto-Updater:** Filter temuan berdasarkan nama scan audit dari Desktop, `secdna-mcp`, maupun `secdna-cli`; sinkronisasi standar **OWASP WSTG** (v4.2 -> v5.0) + patch intel harian dengan *rollback* 1 klik; pemeriksaan & pengunduhan otomatis installer `.dmg` terbaru terverifikasi `SHA256SUMS.txt`; dwibahasa (**`id-ID` & `en-US`**); mode **Otomatis / Gelap / Terang** dengan *Smart WCAG Contrast*; serta ekspor **HTML (Print-to-PDF)**, **Markdown**, **JSON**, **SARIF 2.1.0**, dan **Tamper-Evident Evidence Bundle (SHA-256)**.
 
 ---
 

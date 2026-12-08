@@ -23,13 +23,18 @@ jobs:
       - name: Install build dependencies
         run: python -m pip install --upgrade pip zstandard
 
+      - name: Build official OWASP WSTG + Kali/PTES/NIST standards bundle
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/build_standards_bundle.py --out-dir dist-intel
+
       - name: Build compressed SQLite intel database
         run: python3 scripts/build_intel_db.py --out-dir dist-intel
 
-      - name: Verify SHA-256 and SQLite integrity
+      - name: Verify SHA-256, Standards JSON, and SQLite integrity
         run: |
           cd dist-intel
-          ls -lh secdna-intel.db.zst intel-manifest.json
+          ls -lh secdna-intel.db.zst intel-manifest.json standards-bundle.json standards-manifest.json
           python3 - <<'PY'
           import hashlib, json, sqlite3, zstandard
           from pathlib import Path
@@ -46,6 +51,14 @@ jobs:
           meta = dict(conn.execute("SELECT key, value FROM intel_meta").fetchall())
           assert meta["schema_version"] == "1"
           print("Verified intel_meta:", meta)
+
+          sm = json.loads(Path("standards-manifest.json").read_text())
+          sb_bytes = Path("standards-bundle.json").read_bytes()
+          assert hashlib.sha256(sb_bytes).hexdigest() == sm["bundle_sha256"]
+          sb = json.loads(sb_bytes.decode("utf-8"))
+          assert sb["schema_version"] == 1
+          assert len(sb["wstg_controls"]) > 0
+          print("Verified standards bundle:", sm["wstg_stable_version"], "controls:", sm["controls_count"])
           PY
 
       - name: Publish rolling intel-latest release (keep desktop release as latest)
@@ -53,11 +66,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view intel-latest >/dev/null 2>&1; then
-            gh release upload intel-latest dist-intel/secdna-intel.db.zst dist-intel/intel-manifest.json --clobber
+            gh release upload intel-latest \
+              dist-intel/secdna-intel.db.zst \
+              dist-intel/intel-manifest.json \
+              dist-intel/standards-bundle.json \
+              dist-intel/standards-manifest.json \
+              --clobber
           else
             gh release create intel-latest \
-              dist-intel/secdna-intel.db.zst dist-intel/intel-manifest.json \
+              dist-intel/secdna-intel.db.zst \
+              dist-intel/intel-manifest.json \
+              dist-intel/standards-bundle.json \
+              dist-intel/standards-manifest.json \
               --title "SECDNA Security Intel Feed (Rolling Daily)" \
-              --notes "Automated daily OSV.dev + CISA KEV + endoflife.date SQLite database for SECDNA." \
+              --notes "Automated daily OWASP WSTG + Kali/PTES/NIST + OSV.dev + CISA KEV + endoflife.date feed for SECDNA." \
               --latest=false
           fi

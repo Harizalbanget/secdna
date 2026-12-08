@@ -101,10 +101,11 @@ Mode paling menyeluruh: menguji halaman di balik login dan membuktikan temuan ko
    - Klik salah satu temuan untuk membuka panel **Panduan Perbaikan Terarah** yang menampilkan lokasi file/URL, **Bukti Ter-redact**, **Digest Anti-Manipulasi (SHA-256)**, **Referensi Standar Kepatuhan**, serta **Contoh Kode Aman** beserta tombol **Salin Perbaikan**.
    - Anda dapat mengubah **Status Temuan & Baseline** (misalnya `false_positive` atau `acknowledged` dengan alasan tertulis).
 2. **Tab Kepatuhan & DNA (`Compliance & DNA`):**
-   - Lihat cakupan pemetaan ke standar internasional & regulasi Indonesia (**UU PDP 27/2022**, **BSSN & SPBE**, **SNI ISO/IEC 27001**).
-   - Pantau **Riwayat Snapshot Security DNA**: jika perbaikan kode justru melemahkan proteksi sebelumnya (misalnya menghapus header keamanan atau middleware autentikasi), SECDNA menampilkan peringatan **DNA Drift Terdeteksi**.
-3. **Tab Pemeriksaan QA (`QA Checks`):**
+   - Lihat cakupan pemetaan ke standar internasional (**OWASP Top 10:2025**, **OWASP API Security Top 10**, **OWASP WSTG v4.2/v5.0**) serta regulasi Indonesia (**UU PDP 27/2022**, **BSSN & SPBE**, **SNI ISO/IEC 27001**), lengkap dengan **Daftar Periksa Metodologi Pentest Defensif 6-Tahap** (*Kali-aligned*, **PTES**, **NIST SP 800-115**).
+   - Pantau **Riwayat Snapshot Security DNA**: jika perbaikan kode justru melemahkan proteksi sebelumnya (misalnya menghapus header keamanan, aturan RLS, atau kontrol IDOR/BOLA), SECDNA menampilkan peringatan **DNA Drift Terdeteksi**.
+3. **Tab Pemeriksaan QA (`QA Checks`) & Developer:**
    - Tinjau hasil pemeriksaan validasi form, keberadaan token CSRF, integritas file unduhan, dan tautan rusak (HTTP 404/5xx).
+   - Di tab **Developer**, Anda dapat menjalankan **Perbarui Standar & Intel Patch** (termasuk toggle **Preview WSTG v5.0** serta tombol **Kembalikan Standar Sebelumnya**) dan mengatur **Pembaruan Otomatis Installer Desktop (GitHub Releases)**.
 
 ---
 

@@ -32,11 +32,13 @@ secdna-cli audit-url \
   --policy ./secdna.policy.example.yaml
 ```
 
-### Update Security Intel DB Lokal (OSV.dev + CISA KEV + EOL)
+### Update Standar (OWASP WSTG) & Security Intel DB Lokal (OSV.dev + CISA KEV + EOL)
 ```bash
 secdna-cli update-db
-# Paksa unduh ulang & verifikasi SHA-256:
-secdna-cli update-db --force
+# Sertakan kontrol preview WSTG v5.0-dev atau paksa verifikasi ulang SHA-256:
+secdna-cli update-db --include-preview --force
+# Kembalikan ke bundel standar WSTG sebelumnya (.bak):
+secdna-cli update-db --rollback-standards
 ```
 
 ### Mode Offline Total (CI / Air-Gapped)

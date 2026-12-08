@@ -24,11 +24,13 @@ Pastikan status file menampilkan **`OK`** sebelum melanjutkan.
 
 ---
 
-## 3. Memasang Aplikasi ke Applications
+## 3. Memasang & Memperbarui Aplikasi ke Applications
 
 1. Klik ganda file `SECDNA_x.x.x_aarch64.dmg`.
-2. Seret ikon **SECDNA** ke folder **Applications**.
+2. Seret ikon **SECDNA** ke folder **Applications** (timpa jika memperbarui dari versi sebelumnya).
 3. Klik kanan disk installer **SECDNA** di Finder/Desktop lalu pilih **Eject**.
+
+> **Pembaruan Otomatis Terverifikasi (Mulai `v0.4.0`+):** Saat rilis `.dmg` baru tersedia di GitHub Releases `Harizalbanget/secdna`, aplikasi Desktop otomatis menampilkan banner pembaruan dan mengunduh file `.dmg` baru ke `~/Downloads/` **hanya setelah checksum `SHA-256` terverifikasi cocok dengan `SHA256SUMS.txt`**. Klik **Buka Installer (.dmg)** untuk memasangnya. (Pengguna `v0.1.0` / `v0.3.0` perlu memasang `v0.4.0` sekali terlebih dahulu agar fitur pembaruan otomatis aktif).
 
 ---
 
