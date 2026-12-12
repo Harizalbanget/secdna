@@ -43,18 +43,19 @@ Anda dapat menyalin konfigurasi otomatis dari tab **Developer** di dalam aplikas
 
 | Nama Tool | Fungsi Utama |
 |---|---|
-| `secdna_scan_workspace` | Menjalankan White-Box SAST (`tree-sitter`), pemindaian rahasia (*redacted*), audit Supabase RLS / Firestore / SQL, dan *Slopsquatting Shield* pada workspace aktif. |
-| `secdna_inspect_runtime` | Membuka browser headless terisolasi (Native CDP / Playwright) untuk memeriksa F12 (kebocoran PII di Network, token `localStorage`, cookie flags, Console error, CSP, XSS canary). Jika `workspace_path` disertakan, otomatis menjalankan korelasi **Cross-Layer `Code-to-F12` Proof**. |
-| `secdna_run_qa_flow` | Menguji form, validasi, token CSRF, integritas file *download*, serta tautan rusak (404/5xx) pada target lokal/berizin. |
-| `secdna_test_authz_matrix` | Menjalankan pengujian **Safe IDOR / BOLA & BFLA Multi-Identity Replay** khusus *read-only* (`GET`/`HEAD`) di bawah *rate-limiter* + audit pasif JWT/OpenAPI/GraphQL/BOPLA. |
-| `secdna_intel_status` | Memeriksa status database intel keamanan lokal (*OSV.dev + CISA KEV + endoflife.date*) secara offline penuh. |
-| `secdna_get_findings` | Mengambil daftar temuan ringkas lengkap dengan nomor baris, referensi **OWASP 2025 / UU PDP / BSSN**, dan saran perbaikan kode. |
+| `secdna_session_info` | Memeriksa diagnostik preflight dalam 1 panggilan: `active_workspace_root`, *dynamic MCP roots*, daftar *allowlist*, status Playwright sidecar, `recent_scan_ids`, serta versi intel & WSTG. |
+| `secdna_scan_workspace` | Menjalankan White-Box SAST (`tree-sitter`), pemindaian rahasia (*redacted*), audit Supabase RLS / Firestore / SQL, *mutation IDOR*, header bypass, `user_metadata` role trust, dan *Slopsquatting Shield* pada workspace aktif. |
+| `secdna_inspect_runtime` | Membuka browser headless terisolasi (Native CDP / Playwright) untuk memeriksa F12 (kebocoran PII di Network, token OAuth/JWT di `localStorage` & URL query, pelanggaran CSP pihak ketiga, cookie flags, Console error, XSS canary, serta rute SPA `#hash` opsional). |
+| `secdna_run_qa_flow` | Menguji form, validasi, token CSRF, integritas file *download*, rute SPA `#hash` (`routes`), serta tautan rusak (404/5xx) pada target lokal/berizin. |
+| `secdna_test_authz_matrix` | Menjalankan pengujian **Safe IDOR / BOLA & BFLA Multi-Identity Replay** khusus *read-only* (`GET`/`HEAD`) dengan dukungan kontrak `is_public`, `expected_unauthenticated_status`, dan `spoof_headers` + audit pasif JWT/OpenAPI/GraphQL/BOPLA. |
+| `secdna_intel_status` | Memeriksa status database intel keamanan lokal (*OSV.dev + CISA KEV + endoflife.date*), `active_workspace_root`, dan kesiapan Playwright secara offline penuh. |
+| `secdna_get_findings` | Mengambil temuan ringkas dengan filter `scan_id`, `workspace_path`, `target_origin`, `severity`, `limit`/`offset`, serta mode `summary_only` agar bebas kontaminasi antar proyek. |
 
 ---
 
 ## 4. Pagar Pengaman Sandbox (Safe Real-Testing Guardrails)
 
-- **Loopback-First:** Secara default, `secdna-mcp` hanya mengizinkan inspeksi jaringan ke `localhost`, `127.0.0.1`, `::1`, dan `*.local`, serta akses file di dalam `SECDNA_WORKSPACE_ROOT`.
+- **Loopback-First & Dynamic Workspace Roots:** Secara default, `secdna-mcp` mengizinkan inspeksi jaringan ke `localhost`, `127.0.0.1`, `::1`, dan `*.local`. Untuk akses file, `secdna-mcp` mendukung protokol MCP **`roots/list`** dinamis serta direktori proyek (dan subdirektorinya) yang sudah dikonfirmasi manual di **Allowlist** SECDNA Desktop UI—sehingga berpindah proyek di IDE tidak memblokir scan.
 - **Human Approval Gate:** Jika agen AI mencoba memindai URL staging/eksternal, SECDNA menolak otomatis kecuali domain tersebut sudah didaftarkan dan dikonfirmasi manual oleh Anda di menu **Allowlist** aplikasi Desktop SECDNA.
 - **Profil Browser Terisolasi:** Setiap sesi CDP menggunakan profil sementara di `/tmp/secdna-cdp-*` yang otomatis terhapus saat selesai—tidak pernah menyentuh profil, cookie, atau password Google Chrome pribadi Anda.
 - **Hemat RAM MacBook M1:** Dibatasi maksimal 2 halaman browser aktif bersamaan.
