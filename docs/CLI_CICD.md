@@ -15,6 +15,14 @@ secdna-cli scan \
   --out ./secdna-report.sarif
 ```
 
+### Audit Build Android (`.apk` / `.aab` — OWASP MASVS v2)
+```bash
+secdna-cli scan-android \
+  --artifact ./app/build/outputs/bundle/release/app-release.aab \
+  --policy ./secdna.policy.example.yaml \
+  --format json
+```
+
 ### Audit URL Lokal / Staging Berizin (Runtime + QA)
 ```bash
 secdna-cli audit-url \
