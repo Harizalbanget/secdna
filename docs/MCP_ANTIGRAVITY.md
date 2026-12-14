@@ -1,26 +1,23 @@
 # Integrasi SECDNA MCP dengan Gemini Antigravity
 
-Binary **`secdna-mcp`** memungkinkan agen AI di **Gemini Antigravity** menjalankan audit source code, inspeksi F12 browser nyata, dan QA otomatis secara *closed-loop* di MacBook Apple Silicon—di dalam sandbox pengujian lokal yang aman.
+Binary **`secdna-mcp`** memungkinkan agen AI di **Gemini Antigravity** menjalankan audit source code, inspeksi F12 browser nyata, analisis artefak Android, dan QA otomatis secara *closed-loop* di macOS (`Apple Silicon` & `Intel`) maupun **Windows 11 (`x64`)**—di dalam sandbox pengujian lokal yang aman.
 
 ---
 
-## 1. Persiapan Binary `secdna-mcp`
+## 1. Pemasangan Otomatis 1-Klik (`v0.8.0-beta.1+`) — Direkomendasikan
 
-1. Unduh `secdna-mcp` dari halaman **GitHub Releases** dan simpan di lokasi permanen, misalnya `/Users/NAMA_USER/bin/secdna-mcp`.
-2. Berikan izin eksekusi dan hapus atribut *quarantine* macOS:
+Mulai `v0.8.0-beta.1`, binary `secdna-mcp` dan `secdna-cli` sudah **dibundel langsung di dalam installer Desktop** (`SECDNA.app/Contents/MacOS/` di macOS; folder instalasi di Windows):
 
-```bash
-mkdir -p ~/bin
-mv ~/Downloads/secdna-mcp ~/bin/secdna-mcp
-chmod +x ~/bin/secdna-mcp
-xattr -dr com.apple.quarantine ~/bin/secdna-mcp
-```
+1. Buka aplikasi Desktop **SECDNA** -> tab **Developer**.
+2. Klik **Pasang CLI/MCP ke PATH & Daftarkan Antigravity**.
+   - **macOS:** Menautkan ke `~/.local/bin` dan menambahkan `mcpServers.secdna` di `~/.gemini/antigravity/mcp_config.json` (dengan file lock & backup `.bak`; tidak mengubah `/usr/local/bin` atau meminta `sudo`).
+   - **Windows 11:** Menautkan ke `%LOCALAPPDATA%\SECDNA\bin` serta User `Path`, lalu mendaftarkan `mcpServers.secdna` di `%USERPROFILE%\.gemini\antigravity\mcp_config.json`.
+3. Buka jendela terminal baru (jika memakai CLI) dan muat ulang (*reload*) koneksi MCP di Gemini Antigravity.
+4. Untuk mencabut integrasi kapan saja tanpa menghapus database atau laporan PDF, klik **Hapus Integrasi CLI/MCP** di tab Developer atau jalankan `secdna-cli uninstall-mcp --yes`.
 
----
+### Opsi Manual (Jika Mengonfigurasi Sendiri)
 
-## 2. Konfigurasi di Gemini Antigravity
-
-Anda dapat menyalin konfigurasi otomatis dari tab **Developer** di dalam aplikasi Desktop SECDNA, atau menambahkan blok berikut ke file konfigurasi MCP Gemini Antigravity Anda (lihat juga `mcp-config.example.json`):
+Jika Anda menyiapkan konfigurasi manual (lihat `mcp-config.example.json`), arahkan `command` ke path binary `secdna-mcp` di lokasi permanen (pada macOS tanpa menonaktifkan Gatekeeper atau memakai `xattr -cr`; gunakan alur izin resmi **Privacy & Security** apabila diminta sistem):
 
 ```json
 {
