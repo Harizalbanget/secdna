@@ -32,17 +32,18 @@
 
 ## Platform Downloads / Unduhan Platform (Free to Use)
 
-Download official stable or beta prerelease assets from [**GitHub Releases**](https://github.com/Harizalbanget/secdna/releases). Always verify download integrity against `SHA256SUMS.txt` before running.
+- **Cross-Platform Beta (Apple Silicon + Intel Mac + Windows 11 x64):** [**Download `v0.8.0-beta.1` (Pre-release)**](https://github.com/Harizalbanget/secdna/releases/tag/v0.8.0-beta.1) *(GitHub's sidebar `Latest` badge displays stable `v0.7.0`; click the `v0.8.0-beta.1` link or `+ 6 releases` / [**All Releases**](https://github.com/Harizalbanget/secdna/releases) to download Windows & Intel Mac installers).*
+- **Latest Stable (macOS Apple Silicon):** [**Download `v0.7.0` (Stable)**](https://github.com/Harizalbanget/secdna/releases/tag/v0.7.0) *(does not auto-upgrade to `-beta` prereleases).*
+
+Always verify downloaded installers against `SHA256SUMS.txt` before running.
 
 > **Signing & Security Advisory:** Current preview/beta installers are **unsigned** (no paid Apple Developer ID notarization and no Authenticode certificate yet). SHA-256 verification confirms **download integrity against transit corruption**, **not** cryptographic publisher identity. **Never** run recursive quarantine removal (`xattr -cr`) or disable Gatekeeper, Microsoft Defender Antivirus, or SmartScreen globally.
 
-| Platform | Architecture | Installer Package (`v0.8.0-beta.1+`) | Bundled Tools | Verification & Compatibility Notice |
+| Platform | Architecture | Installer Package (`v0.8.0-beta.1+`) | Direct Link (`v0.8.0-beta.1`) | Verification & Compatibility Notice |
 | --- | --- | --- | --- | --- |
-| **macOS Apple Silicon** | `aarch64` (`M1`+) | `SecDNA-v0.8.0-beta.1-macos-apple-silicon-arm64.dmg` | `secdna-desktop`, `secdna-cli`, `secdna-mcp` | Automated workspace suite, bundle privacy, structural PDF QA passed; end-user beta GUI UAT via GitHub distribution. |
-| **macOS Intel** | `x86_64` (Core i5+, `macOS 12.0+`) | `SecDNA-v0.8.0-beta.1-macos-intel-x64.dmg` | `secdna-desktop`, `secdna-cli`, `secdna-mcp` | Physical compatibility demonstrated on **MacBook Air Intel Core i5 (`macOS Monterey 12.7.6`)**; latest rebuilt candidate UAT deferred to GitHub beta download. *Note: macOS Monterey is vendor EOL; use security-supported OS for production assessments.* |
-| **Windows 11 x64** | `x86_64-pc-windows-msvc` | `SecDNA-v0.8.0-beta.1-windows-x64-setup.exe` | `secdna-desktop.exe`, `secdna-cli.exe`, `secdna-mcp.exe` | Built & verified in native Windows Server CI (PE AMD64, CLI/MCP, AES-256 PDF & embedded font QA); physical Windows 11 desktop UAT pending beta feedback. |
-
-*(Stable release `v0.7.0` remains marked Latest Stable on GitHub and does not auto-upgrade to `-beta` prereleases.)*
+| **macOS Apple Silicon** | `aarch64` (`M1`+) | `SecDNA-v0.8.0-beta.1-macos-apple-silicon-arm64.dmg` | [Download `.dmg`](https://github.com/Harizalbanget/secdna/releases/download/v0.8.0-beta.1/SecDNA-v0.8.0-beta.1-macos-apple-silicon-arm64.dmg) | Automated workspace suite, bundle privacy, structural PDF QA passed; end-user beta GUI UAT via GitHub distribution. |
+| **macOS Intel** | `x86_64` (Core i5+, `macOS 12.0+`) | `SecDNA-v0.8.0-beta.1-macos-intel-x64.dmg` | [Download `.dmg`](https://github.com/Harizalbanget/secdna/releases/download/v0.8.0-beta.1/SecDNA-v0.8.0-beta.1-macos-intel-x64.dmg) | Physical compatibility demonstrated on **MacBook Air Intel Core i5 (`macOS Monterey 12.7.6`)**; latest rebuilt candidate UAT deferred to GitHub beta download. *Note: macOS Monterey is vendor EOL; use security-supported OS for production assessments.* |
+| **Windows 11 x64** | `x86_64-pc-windows-msvc` | `SecDNA-v0.8.0-beta.1-windows-x64-setup.exe` | [Download `.exe`](https://github.com/Harizalbanget/secdna/releases/download/v0.8.0-beta.1/SecDNA-v0.8.0-beta.1-windows-x64-setup.exe) | Built & verified in native Windows Server CI (PE AMD64, CLI/MCP, AES-256 PDF & embedded font QA); physical Windows 11 desktop UAT pending beta feedback. |
 
 ---
 
