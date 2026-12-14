@@ -45,6 +45,20 @@ Always verify downloaded installers against `SHA256SUMS.txt` before running.
 | **macOS Intel** | `x86_64` (Core i5+, `macOS 12.0+`) | `SecDNA-v0.8.0-beta.1-macos-intel-x64.dmg` | [Download `.dmg`](https://github.com/Harizalbanget/secdna/releases/download/v0.8.0-beta.1/SecDNA-v0.8.0-beta.1-macos-intel-x64.dmg) | Physical compatibility demonstrated on **MacBook Air Intel Core i5 (`macOS Monterey 12.7.6`)**; latest rebuilt candidate UAT deferred to GitHub beta download. *Note: macOS Monterey is vendor EOL; use security-supported OS for production assessments.* |
 | **Windows 11 x64** | `x86_64-pc-windows-msvc` | `SecDNA-v0.8.0-beta.1-windows-x64-setup.exe` | [Download `.exe`](https://github.com/Harizalbanget/secdna/releases/download/v0.8.0-beta.1/SecDNA-v0.8.0-beta.1-windows-x64-setup.exe) | Built & verified in native Windows Server CI (PE AMD64, CLI/MCP, AES-256 PDF & embedded font QA); physical Windows 11 desktop UAT pending beta feedback. |
 
+### All Released Versions / Daftar Semua Versi Rilis
+
+| Version | Release Type | Date (UTC) | Supported Platforms | Release Link |
+| --- | --- | --- | --- | --- |
+| **`v0.8.0-beta.1`** | **Pre-release (Cross-Platform Beta)** | `2026-12-14` | macOS Apple Silicon (`arm64`), macOS Intel (`x86_64`), Windows 11 (`x86_64`) | [**`v0.8.0-beta.1`**](https://github.com/Harizalbanget/secdna/releases/tag/v0.8.0-beta.1) |
+| **`v0.7.0`** | **Latest Stable** | `2026-12-13` | macOS Apple Silicon (`arm64`) — Bilingual PDF Report Generator & MASVS v2 | [**`v0.7.0`**](https://github.com/Harizalbanget/secdna/releases/tag/v0.7.0) |
+| **`v0.5.0`** | Stable | `2026-12-12` | macOS Apple Silicon (`arm64`) — Safe IDOR/BOLA & Vibecoding Hardening | [**`v0.5.0`**](https://github.com/Harizalbanget/secdna/releases/tag/v0.5.0) |
+| **`v0.4.0`** | Stable | `2026-12-08` | macOS Apple Silicon (`arm64`) — WSTG Standards Sync & Auto-Updater | [**`v0.4.0`**](https://github.com/Harizalbanget/secdna/releases/tag/v0.4.0) |
+| **`v0.3.0`** | Stable | `2026-12-07` | macOS Apple Silicon (`arm64`) — Safe IDOR Engine & Compliance Mapping | [**`v0.3.0`**](https://github.com/Harizalbanget/secdna/releases/tag/v0.3.0) |
+| **`v0.1.0`** | Initial Release | `2026-12-06` | macOS Apple Silicon (`arm64`) — Initial Tri-Surface Security Engine | [**`v0.1.0`**](https://github.com/Harizalbanget/secdna/releases/tag/v0.1.0) |
+| **`intel-latest`** | Rolling Intel Feed | `2026-12-07` | Offline SQLite Intel DB (`OSV.dev` + `CISA KEV` + `endoflife.date` + `WSTG`) | [**`intel-latest`**](https://github.com/Harizalbanget/secdna/releases/tag/intel-latest) |
+
+*(Browse all release assets & changelogs on [**GitHub Releases (`Harizalbanget/secdna`)**](https://github.com/Harizalbanget/secdna/releases).)*
+
 ---
 
 ## Documentation & Guides / Dokumentasi & Panduan
